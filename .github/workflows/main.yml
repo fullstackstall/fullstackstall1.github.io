@@ -1,0 +1,17 @@
+name: Mirror from RepoA
+
+on:
+  workflow_dispatch:  # run manually
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone source repo
+        run: |
+          https://github.com/Kunalkhandodiya/intension.git source
+          cd source
+          git remote set-url origin https://github.com/${{ github.repository }}.git
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git push --force origin main
